@@ -718,8 +718,10 @@
             <label class="hp" aria-hidden="true">Company URL
               <input name="company_url" tabindex="-1" autocomplete="off">
             </label>
+            <label class="check"><input type="checkbox" name="marketing_opt_in" value="yes"> <span>Email me occasional updates and offers from Winvest. Optional, unsubscribe any time.</span></label>
             <button class="btn btn-ink btn-block" type="submit">Send it over <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="form-note">This opens your email app with everything filled in. Nothing is stored on this site.</p>
+            <p class="form-note" id="form-email-note">If our form is not reachable, this opens your email app with everything filled in.</p>
+            <p class="form-note" id="form-status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </div>

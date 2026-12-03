@@ -60,3 +60,16 @@ change must be re-reviewed before the flag is flipped.
 
 Tokens are exported/rotated on the Chatwoot VPS: `docs/widget-tokens.md` in
 `suncoast-servers/SuncoastServersChatwoot`. Never commit them.
+
+## Contact form → CRM (SuncoastServersCore #21)
+
+The contact form posts to `functions/api/lead.js` (`POST /api/lead`), which adds the webhook secret on the server and sends
+the lead to n8n `lead-inbound-generic` → Twenty (business line `winvest`, lead source `winvest.llc contact form`, service and
+stage in the notes). Anything but a clear "created" or "duplicate" from n8n falls back to the old behaviour: the visitor's
+email app opens with everything filled in, so no lead is lost.
+
+- **Marketing opt-in:** an unticked box. Only when ticked is `marketingOptIn: true` sent; otherwise `false`. n8n then adds
+  the person to the ListMonk list "Winvest · Leads" (SuncoastServersCore `workflows/marketing-list-stage.notes.md`).
+- **Off until set up:** Cloudflare Pages → Settings → Environment variables (Production):
+  `LEAD_WEBHOOK_SECRET` = the n8n credential "Lead webhook secret" (never commit it). Optional `LEAD_WEBHOOK_URL`.
+- Tests: `npm test` (function + page logic). Local run: put the two variables in `.dev.vars` (git ignored) and `npm run dev`.
