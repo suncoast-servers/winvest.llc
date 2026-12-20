@@ -4,7 +4,8 @@
   "description": "Static site for winvest.llc",
   "scripts": {
     "dev": "wrangler pages dev public --port 8787",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/lead.test.mjs tests/form.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.37.1"

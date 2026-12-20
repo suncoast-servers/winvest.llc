@@ -1630,6 +1630,24 @@ h2 em {
   left: -9999px;
 }
 
+/* Marketing opt-in box: a normal checkbox, not a full-width field */
+.form label.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.form label.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--forest);
+}
+
 .form-note {
   color: var(--muted);
   font-size: 0.8rem;
